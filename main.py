@@ -499,20 +499,21 @@ async def chat_endpoint(request: ChatRequest):
         
         context_response = f"""
             User Context:
-             - Name: {username}
+            - Name: {username}
             
-             Current Query: {user_input}
+            Current Query: {user_input}
             
-             Provide a helpful, supportive response.
-             There's a lot of data avaiable and we have run rag on the data to get the best possible answer:
-             utilise this to give the answer
-             Also, at each step we are determining the topic and goal of the conversation to give a proper direction to the chats. This is to help you (who is acting as a guru to the user)
-             to guide him better
-             goal is something which defines the next step which you should be taking in the converstaion, don't very rigidly follow it but try to take the direction from it
-             whereas topic is something which is broad and overall defines what is going on in the converstaion
-             here's the current topic and goal : {goalandfocus}
-             If you recieve nothing as goal and focus that means convessation has just started shaping
-             Based on user current input, the current topic and goal, and the RAG output, provide a response. It could be anything, maybe a question a follow up you've to carefully decide on that
+            Provide a helpful, supportive response.
+            There's a lot of data avaiable and we have run rag on the data to get the best possible answer:
+            utilise this to give the answer
+            Also, at each step we are determining the topic and goal of the conversation to give a proper direction to the chats. This is to help you (who is acting as a guru to the user)
+            to guide him better
+            goal is something which defines the next step which you should be taking in the converstaion, don't very rigidly follow it but try to take the direction from it
+            whereas topic is something which is broad and overall defines what is going on in the converstaion
+            here's the current topic and goal : {current_goalandfocus}
+             Here is the conversation history of past {ncon} conversations: {chat_history_str}, use this very wisely to extract the best out of them and then follow the goal and focus to guide the user further
+            If you recieve nothing as goal and focus that means convessation has just started shaping
+            Based on user current input, the current topic and goal, and the RAG output, provide a response. It could be anything, maybe a question a follow up you've to carefully decide on that
              Also, remember don't tell/reveal the user about the topic and goal thing, that is only for you to follow a certain path. The response to user should look very natural"
             """
         
