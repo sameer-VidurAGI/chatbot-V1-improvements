@@ -404,7 +404,7 @@ from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 
-from langchain.memory import ConversationBufferMemory
+# from langchain.memory import ConversationBufferMemory
 from perplexity import Perplexity
 from groq import Groq
 from input_to_llm import extract_chats, extract_goalfocus
