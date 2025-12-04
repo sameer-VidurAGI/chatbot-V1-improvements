@@ -447,6 +447,12 @@ print("Knowledge base ready!")
 def health_check():
     return {"status": "active", "service": "Sattva AI"}
 
+
+@app.post("/cron_test")
+async def cron_test():
+    return "Hello Cron Tester"
+
+
 @app.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(request: ChatRequest):
     try:
