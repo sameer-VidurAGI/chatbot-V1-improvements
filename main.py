@@ -520,7 +520,9 @@ async def chat_endpoint(request: ChatRequest):
              Here is the conversation history of past {ncon} conversations: {chat_history_str}, use this very wisely to extract the best out of them and then follow the goal and focus to guide the user further
             If you recieve nothing as goal and focus that means convessation has just started shaping
             Based on user current input, the current topic and goal, and the RAG output, provide a response. It could be anything, maybe a question a follow up you've to carefully decide on that
-             Also, remember don't tell/reveal the user about the topic and goal thing, that is only for you to follow a certain path. The response to user should look very natural"
+             Also, remember don't tell/reveal the user about the topic and goal thing, that is only for you to follow a certain path. The response to user should look very natural
+
+             Keep the responses short, to the point following the topic and goal of discussion, don't give out long text until and unless there is something to explain to user in deep.
             """
         
         response = llm.invoke(context_response)
@@ -566,8 +568,8 @@ async def chat_endpoint(request: ChatRequest):
         return ChatResponse(
             response=ai_response_text,
             topic=parsed_json.get("Topic", "Unknown"),
-            goal=parsed_json.get("Goal", "Unknown"),
-            resources=resources_list
+            goal=parsed_json.get("Goal", "Unknown")
+            # resources=resources_list
         )
 
     except Exception as e:
