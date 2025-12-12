@@ -568,7 +568,7 @@ async def chat_endpoint(request: ChatRequest):
         return ChatResponse(
             response=ai_response_text,
             topic=parsed_json.get("Topic", "Unknown"),
-            goal=parsed_json.get("Goal", "Unknown")
+            goal=parsed_json.get("Goal", "Unknown"),
             resources=[]
         )
 
