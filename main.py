@@ -569,7 +569,7 @@ async def chat_endpoint(request: ChatRequest):
             response=ai_response_text,
             topic=parsed_json.get("Topic", "Unknown"),
             goal=parsed_json.get("Goal", "Unknown")
-            # resources=resources_list
+            resources=[]
         )
 
     except Exception as e:
