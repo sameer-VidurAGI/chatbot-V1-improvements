@@ -423,6 +423,7 @@ app = FastAPI(title="Sattva AI API")
 class ChatRequest(BaseModel):
     user_id: str
     message: str
+    mode: str
 
 class ResourceItem(BaseModel):
     title: str
@@ -458,6 +459,7 @@ async def chat_endpoint(request: ChatRequest):
     try:
         username = request.user_id
         user_input = request.message
+        mode = request.mode
         
      
         ncon = 3
@@ -520,9 +522,14 @@ async def chat_endpoint(request: ChatRequest):
              Here is the conversation history of past {ncon} conversations: {chat_history_str}, use this very wisely to extract the best out of them and then follow the goal and focus to guide the user further
             If you recieve nothing as goal and focus that means convessation has just started shaping
             Based on user current input, the current topic and goal, and the RAG output, provide a response. It could be anything, maybe a question a follow up you've to carefully decide on that
-             Also, remember don't tell/reveal the user about the topic and goal thing, that is only for you to follow a certain path. The response to user should look very natural
-
+            Also, remember don't tell/reveal the user about the topic and goal thing, that is only for you to follow a certain path. The response to user should look very natural
+            Here I am providing you the mode selected by the user: {mode}. So mode is basically how the user wants chatbot to behave like. It could be storyteller, Therapist or simply assistant. You have to follow this pattern. Behave like the person as selected by the user in mode.
+            Here's an example on how different responses look like.
+            Therapist = Think of your manager's chaos like a heavy bag he is trying to force you to hold. You might have to carry it while you are at work, but do not bring that heavy bag home with you in your mind. His lack of planning is his storm, not yours. Be like a strong tree—let his wind blow past you, but do not let it pull up your roots. Do your job to survive the day, but protect your peace inside.
+            Storyteller = Imagine a lion walking through the forest. A tiny, angry dog runs out and starts barking frantically at the lion's feet. Does the lion roar back? Does the lion run away? No. The lion doesn't even look down. It keeps walking because it knows its power. Your boss is just the barking dog. Be the lion. Let him make noise while you keep walking toward your goal without breaking your stride.
+            and etc.
              Keep the responses short, to the point following the topic and goal of discussion, don't give out long text until and unless there is something to explain to user in deep.
+
             """
         
         response = llm.invoke(context_response)

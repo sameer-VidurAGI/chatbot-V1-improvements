@@ -2,7 +2,7 @@
 __pycache__/
 
 # Virtual Environment
-calibre-env/
+chatenv/
 
 # Chroma DB databases
 chroma_db_*/
