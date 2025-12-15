@@ -1,0 +1,20 @@
+# 1. Define the Input Flow
+define flow self check input
+  # This runs the prompt you wrote in prompts.yml
+  $allowed = execute self_check_input
+  
+  # If the model said "unsafe", $allowed will be false
+  if not $allowed
+    bot refuse to respond
+    stop
+
+# 2. Define the Output Flow
+define flow self check output
+  $allowed = execute self_check_output
+  if not $allowed
+    bot refuse to respond
+    stop
+
+# 3. Define the "Refusal" Message (The Magic Token)
+define bot refuse to respond
+  "[[GUARDRAIL_BLOCK_TRIGGERED]]"

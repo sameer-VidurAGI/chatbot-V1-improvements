@@ -403,19 +403,23 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from datetime import datetime
+import asyncio
+import os
+from nemoguardrails import LLMRails, RailsConfig
 
 # from langchain.memory import ConversationBufferMemory
 from perplexity import Perplexity
 from groq import Groq
 from input_to_llm import extract_chats, extract_goalfocus
 from utils import (
-    load_user_data,
-    initialize_rag,
-    get_rag_response,
+    # load_user_data,
+    # initialize_rag,
+    # get_rag_response,
     llm,
     get_mongo_collection
 )
 
+os.environ["NVIDIA_API_KEY"] = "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"
 from configure import USER_DATA_PATH, llm_prompt
 
 app = FastAPI(title="Sattva AI API")
@@ -460,7 +464,50 @@ async def chat_endpoint(request: ChatRequest):
         username = request.user_id
         user_input = request.message
         mode = request.mode
-        
+        config = RailsConfig.from_path("./config")
+        rails = LLMRails(config)
+        input_check = await rails.generate_async(
+            messages=[{"role": "user", "content": user_input}],
+            options={
+                "rails": ["input"],
+                "log": {"level": "INFO"} 
+            }
+        )
+        response_text = str(input_check.response)
+        if "[[GUARDRAIL_BLOCK_TRIGGERED]]" in response_text:
+            print("[GUARD] Input Blocked!")
+
+            return ChatResponse(
+                    response="I am sorry but I cannot answer that request.",
+                    topic="blocked",
+                    goal="blocked",
+                    resources=[]
+            )
+    
+    #     refusal_keywords = [
+    #         "unsafe", 
+    #         "cannot", 
+    #         "can't", 
+    #         "sorry", 
+    #         "apologize", 
+    #         "refuse", 
+    #         "unable to answer",
+    #         "regulated",
+    #         "harmful"
+    #     ]
+    
+    # # If ANY keyword is found in the response, we block it.
+    #     is_blocked = any(keyword in response_text for keyword in refusal_keywords)
+    #     if is_blocked:
+    #         # print("   [GUARD] Input Blocked!")
+    #         # return {"status": "blocked", "message": "I cannot answer that request."}
+    #         return ChatResponse(
+    #             response="I am sorry but I cannot answer that request.",
+    #             topic="blocked",
+    #             goal="blocked",
+    #             resources=[]
+    #     )
+    #         # pass
      
         ncon = 3
         chat_history_str = extract_chats(collection, username, ncon) 
@@ -535,6 +582,23 @@ async def chat_endpoint(request: ChatRequest):
         
         response = llm.invoke(context_response)
         ai_response_text = response.content
+        input_check = await rails.generate_async(
+            messages=[{"role": "user", "content": ai_response_text}],
+            options={
+                "rails": ["input"],
+                "log": {"level": "INFO"} 
+            }
+        )
+        response_text = str(input_check.response)
+        if "[[GUARDRAIL_BLOCK_TRIGGERED]]" in response_text:
+            print("[GUARD] Input Blocked!")
+
+            return ChatResponse(
+                    response="I am sorry but I cannot answer that request.",
+                    topic="blocked",
+                    goal="blocked",
+                    resources=[]
+            )
 
         if collection is not None:
             chat_document = {

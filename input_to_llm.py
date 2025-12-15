@@ -8,9 +8,7 @@ def extract_chats(collection,user_id,limit):
     if collection is None:
         return "No database connection."
     
-    cursor = collection.find(
-        {"user_id": user_id}
-    ).sort("timestamp", -1).limit(limit)
+    cursor = collection.find({"user_id": user_id}).sort("timestamp", -1).limit(limit)
 
     recent_chats = list(cursor)[::-1]
 
