@@ -7,6 +7,7 @@ import json
 load_dotenv()
 
 
+BASE_DIR = os.getcwd()
 def read_txt(path):
     with open(path, 'r') as f:
         document = f.read()
@@ -45,7 +46,7 @@ def llm_prompt():
 # Paths
 USER_DATA_PATH = "/home/surajracha/sameer/thon/user_data.json"
 # RAG_BASE_DIRECTORY = "/workspaces/codespaces-blank/Vidur_chat_bot/all_content"
-RAG_BASE_DIRECTORY = "all_content"
+RAG_BASE_DIRECTORY = os.path.join(BASE_DIR, "all_content")
 RAG_CATEGORIES = ["Ayurveda", "Lifestyle", "psychology", "Yoga", "Mental_health"]
 
 # Prompt templates
