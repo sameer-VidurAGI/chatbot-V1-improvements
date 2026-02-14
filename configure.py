@@ -1,21 +1,3 @@
-# # config.py
-# import os
-
-
-# # Paths
-# USER_DATA_PATH = "/home/sracha/Sattvastha/pipeline/new_pipeline/user_data.json"
-# RAG_BASE_DIRECTORY = "/home/sracha/Sattvastha/pipeline/all_content"
-# RAG_CATEGORIES = ["Ayurveda", "Lifestyle", "psychology", "Yoga", "Mental_health"]
-# # Prompt templates
-# QUESTION_CLASSIFICATION_PROMPT = """
-# Classify the following user input into one of these categories:
-# 1. "question" - If the user is asking a factual question that could be answered with knowledge
-# 2. "general" - If the user is just chatting or expressing feelings
-
-# User Input: {user_input}
-
-# Respond with only one word: either "question" or "general"
-# """
 
 # config.py
 import os
@@ -62,7 +44,7 @@ def llm_prompt():
 
 # Paths
 USER_DATA_PATH = "/home/surajracha/sameer/thon/user_data.json"
-RAG_BASE_DIRECTORY = "/home/surajracha/sameer/thon/all_content"
+RAG_BASE_DIRECTORY = "/workspaces/codespaces-blank/Vidur_chat_bot/all_content"
 RAG_CATEGORIES = ["Ayurveda", "Lifestyle", "psychology", "Yoga", "Mental_health"]
 
 # Prompt templates
