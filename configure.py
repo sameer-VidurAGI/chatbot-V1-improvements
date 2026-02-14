@@ -44,7 +44,8 @@ def llm_prompt():
 
 # Paths
 USER_DATA_PATH = "/home/surajracha/sameer/thon/user_data.json"
-RAG_BASE_DIRECTORY = "/workspaces/codespaces-blank/Vidur_chat_bot/all_content"
+# RAG_BASE_DIRECTORY = "/workspaces/codespaces-blank/Vidur_chat_bot/all_content"
+RAG_BASE_DIRECTORY = "all_content"
 RAG_CATEGORIES = ["Ayurveda", "Lifestyle", "psychology", "Yoga", "Mental_health"]
 
 # Prompt templates
