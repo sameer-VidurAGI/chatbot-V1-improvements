@@ -1392,15 +1392,15 @@ CRITICAL BEHAVIORAL RULES
         '''
 
         print("before perplex")
-        search = client.search.create(
-            query=search_query,
-            max_results=2
-        )
+        # search = client.search.create(
+        #     query=search_query,
+        #     max_results=2
+        # )
         print("after perplex")
 
-        resources_list = []
-        for result in search.results:
-            resources_list.append(ResourceItem(title=result.title, url=result.url))
+        # resources_list = []
+        # for result in search.results:
+        #     resources_list.append(ResourceItem(title=result.title, url=result.url))
 
         return ChatResponse(
             response=ai_response_text,
