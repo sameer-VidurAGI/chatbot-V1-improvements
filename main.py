@@ -1506,8 +1506,7 @@ async def chat_endpoint(request: ChatRequest):
                     resources=[]
             )
         
-        rag_response = get_rag_response(user_input,qa_chains,retriever)
-        print(rag_response)
+        
      
         ncon = 3
         chat_history_str = extract_chats(collection, userid, ncon) 
@@ -1556,6 +1555,8 @@ async def chat_endpoint(request: ChatRequest):
         if "conversational" in classification or "intrinsic" in classification:
             context_response = withrag_context_response.format(username=username,user_input=user_input,rag_response="NULL",mode=mode,chat_history_str=chat_history_str,ncon=ncon)
         else:
+            rag_response = get_rag_response(user_input,qa_chains,retriever)
+            print(rag_response)
             context_response = withrag_context_response.format(username=username,user_input=user_input,rag_response=rag_response,mode=mode,chat_history_str=chat_history_str,ncon=ncon)
         
         response = llm.invoke(context_response)

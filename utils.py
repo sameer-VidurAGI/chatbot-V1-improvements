@@ -49,7 +49,7 @@
 
 # # LLM setup
 # llm = ChatGroq(
-#     api_key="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",
+#     api_key=GROQ_API_KEY,
 #     model="openai/gpt-oss-120b",
 #     temperature=0.7,
 #     max_tokens=500,
@@ -330,14 +330,14 @@
     
 
 # def LLMChunking():
-#     pass
+#     p
 
 
 
 
 # # LLM setup
 # llm = ChatGroq(
-#     api_key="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",
+#     api_key=GROQ_API_KEY,
 #     model="llama-3.3-70b-versatile",
 #     temperature=0,
 #     max_tokens=4000
